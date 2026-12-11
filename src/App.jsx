@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { copy, languages } from './site-copy.js';
 import { details } from './sections.js';
+import { journey } from './journey.js';
 
 const app = 'https://t.me/mai_miningv1_bot';
 const contract = 'EQD84IHkHMtMJiSmPdLV5RSAoyQfpZpEdCgBTeBr_4t3oATU';
@@ -10,6 +11,7 @@ const news = 'https://t.me/MAI_News_Official';
 const whitepaper = '/MAI_Network_Official_Whitepaper_English.pdf';
 const logo = '/mai-ecosystem-logo.webp';
 const shares = [70, 10, 10, 10];
+const phaseIcons = ['telegram', 'mining', 'shield', 'layers', 'team'];
 const paths = {
   arrow:'M7 17 17 7M7 7h10v10',
   telegram:'m3 11 18-7-4 16-5-5-4 3 1-5 8-6-10 5z',
@@ -68,7 +70,7 @@ export default function App() {
   const [language, setLanguage] = useState(savedLanguage);
   const [copyStatus, setCopyStatus] = useState('');
   const address = useRef(null);
-  const t = copy[language], d = details[language];
+  const t = copy[language], d = details[language], j = journey[language];
   const nav = [['home',d.home],['about',d.about],['mining',d.miningNav],['tokenomics','Tokenomics'],['roadmap',d.road],['whitepaper',d.paper]];
 
   useEffect(() => {
@@ -122,7 +124,7 @@ export default function App() {
           <div className="hero-content">
             <p className="eyebrow"><span />{t.network}</p>
             <h1 id="hero-title" lang="en" dir="ltr">MINE. GROW.<br /><em>EVOLVE.</em></h1>
-            <p className="hero-summary">{t.intro}</p>
+            <p className="hero-summary">{j.pitch}</p>
             <div className="hero-actions">
               <External href={app} className="button button-gold">{t.open}</External>
               <a href="#buy" className="button button-outline"><Icon name="swap" />{d.buy}</a>
@@ -139,11 +141,13 @@ export default function App() {
         <section id="about" className="page-section" aria-labelledby="about-title">
           <SectionHeading id="about-title" title={d.aboutTitle} description={d.aboutBody} />
           <Cards items={d.pillars} />
+          <aside className="story-note"><span className="feature-icon"><Icon name="layers" /></span><div><h3>{j.whyTitle}</h3><p>{j.why}</p></div></aside>
         </section>
 
         <section id="mining" className="page-section" aria-labelledby="mining-title">
           <SectionHeading id="mining-title" title={d.miningTitle} description={d.miningBody} />
           <Cards items={d.steps} steps />
+          <p className="mining-note">{j.miningNote}</p>
           <div className="section-actions"><External href={app} className="button button-gold">{t.open}</External></div>
           <h3 className="subheading">{d.moreTitle}</h3>
           <Cards items={d.more} />
@@ -176,13 +180,25 @@ export default function App() {
           </div>
         </section>
 
-        <section id="roadmap" className="page-section" aria-labelledby="roadmap-title">
-          <SectionHeading id="roadmap-title" title={d.roadTitle} description={d.roadBody} />
-          <ol className="roadmap">
-            {d.phases.map(([title, body],index)=><li key={title}>
-              <span className="phase-number">{String(index+1).padStart(2,'0')}</span>
-              <div><h3>{title}</h3><p>{body}</p></div>
-            </li>)}
+        <section id="roadmap" className="page-section roadmap-section" aria-labelledby="roadmap-title">
+          <SectionHeading id="roadmap-title" title={d.roadTitle} description={j.roadmapLead} />
+          <ol className="roadmap journey">
+            {j.milestone.map(([benefit, body, topics], index) => (
+              <li key={phaseIcons[index]} data-phase={index}>
+                <div className="phase-rail">
+                  <span className="phase-icon"><Icon name={phaseIcons[index]} /></span>
+                </div>
+                <article className="phase-card">
+                  <div className="phase-head">
+                    <span className="phase-number">{String(index + 1).padStart(2, '0')} <span>{d.phases[index][0]}</span></span>
+                    <span className="phase-status"><span aria-hidden="true" />{j.status[index]}</span>
+                  </div>
+                  <h3>{benefit}</h3>
+                  <p>{body}</p>
+                  <ul className="phase-topics">{topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+                </article>
+              </li>
+            ))}
           </ol>
         </section>
 
@@ -190,6 +206,18 @@ export default function App() {
           <span className="resource-icon"><Icon name="paper" /></span>
           <div><span className="network-tag">{d.paperEdition}</span><h2 id="paper-title">{d.paperTitle}</h2><p>{d.paperBody}</p></div>
           <External href={whitepaper} className="button button-outline">{d.paperRead}</External>
+        </section>
+
+        <section id="faq" className="page-section faq" aria-labelledby="faq-title">
+          <SectionHeading id="faq-title" title={j.faqTitle} />
+          <div className="faq-list">
+            {j.faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+          </div>
+        </section>
+
+        <section className="start-panel" aria-labelledby="start-title">
+          <div><h2 id="start-title">{j.startTitle}</h2><p>{j.startBody}</p></div>
+          <External href={app} className="button button-gold">{t.open}</External>
         </section>
 
         <section id="community" className="community" aria-labelledby="community-title">
