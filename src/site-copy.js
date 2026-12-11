@@ -2,6 +2,10 @@ export const languages = [['en', 'English'], ['mm', 'မြန်မာ'], ['ar'
 
 export const copy = {
   en: {
+    channelsTitle: 'Official MAI channels', channelsNote: 'Find MAI news, videos and updates through the channels linked here.',
+    channelLabels: { telegram: 'MAI News', youtube: 'MAI YouTube', x: 'MAI on X' },
+    officialTitle: 'The only official MAI website', officialBefore: 'This domain,', officialAfter: 'is the only official website of the MAI Ecosystem.',
+    officialUpdates: 'Trust only the verified announcements and links published here. We will add new releases, official notices and resources as they are confirmed.',
     skip: 'Skip to content', navigation: 'Main navigation', language: 'Language',
     mining: 'Mini App', token: 'MAI Token', community: 'Community', network: 'BUILT ON TON',
     intro: 'The official home of MAI Ecosystem. Mine MAI, complete daily tasks and invite friends in the Telegram Mini App.',
@@ -14,6 +18,10 @@ export const copy = {
     footer: 'Official home of the MAI Ecosystem',
   },
   mm: {
+    channelsTitle: 'MAI တရားဝင်ချန်နယ်များ', channelsNote: 'MAI သတင်း၊ ဗီဒီယိုနဲ့ နောက်ဆုံးရအချက်အလက်တွေကို ဒီနေရာက ချိတ်ထားတဲ့ ချန်နယ်တွေမှာ ကြည့်ပါ။',
+    channelLabels: { telegram: 'MAI သတင်းများ', youtube: 'MAI YouTube', x: 'MAI X' },
+    officialTitle: 'MAI ရဲ့ တစ်ခုတည်းသော တရားဝင်ဝက်ဘ်ဆိုက်', officialBefore: 'ဒီလိပ်စာ', officialAfter: 'က MAI Ecosystem ရဲ့ တစ်ခုတည်းသော တရားဝင်ဝက်ဘ်ဆိုက် ဖြစ်ပါတယ်။',
+    officialUpdates: 'ဒီဝက်ဘ်ဆိုက်မှာ အတည်ပြုပြီး တင်ထားတဲ့ ကြေညာချက်နဲ့ လင့်ခ်တွေကိုသာ ယုံကြည်ပေးပါ။ အသစ်ထွက်မယ့် လုပ်ဆောင်ချက်တွေ၊ တရားဝင်သတင်းနဲ့ အချက်အလက်တွေကို အတည်ပြုပြီးတာနဲ့ ဒီမှာ ဆက်လက်တင်ပေးပါမယ်။',
     skip: 'အကြောင်းအရာသို့ သွားရန်', navigation: 'အဓိက မီနူး', language: 'ဘာသာစကား',
     mining: 'Mini App', token: 'MAI Token', community: 'အသိုင်းအဝိုင်း', network: 'TON ပေါ်တွင် တည်ဆောက်ထားသည်',
     intro: 'MAI Ecosystem ရဲ့ တရားဝင်ဝက်ဘ်ဆိုက်ပါ။ Telegram Mini App ထဲမှာ MAI တူးဖော်ပါ၊ နေ့စဉ်တာဝန်တွေ လုပ်ပြီး သူငယ်ချင်းတွေကို ဖိတ်ခေါ်ပါ။',
@@ -26,6 +34,10 @@ export const copy = {
     footer: 'MAI Ecosystem ရဲ့ တရားဝင်ဝက်ဘ်ဆိုက်',
   },
   ar: {
+    channelsTitle: 'قنوات MAI الرسمية', channelsNote: 'تابع أخبار MAI ومقاطع الفيديو والتحديثات عبر القنوات المرتبطة هنا.',
+    channelLabels: { telegram: 'أخبار MAI', youtube: 'MAI على يوتيوب', x: 'MAI على X' },
+    officialTitle: 'الموقع الرسمي الوحيد لـ MAI', officialBefore: 'النطاق', officialAfter: 'هو الموقع الرسمي الوحيد لمنظومة MAI.',
+    officialUpdates: 'اعتمد فقط على الإعلانات والروابط المعتمدة المنشورة هنا. سنضيف الإصدارات والإشعارات الرسمية والموارد فور تأكيدها.',
     skip: 'انتقل إلى المحتوى', navigation: 'التنقل الرئيسي', language: 'اللغة',
     mining: 'التطبيق المصغر', token: 'رمز MAI', community: 'المجتمع', network: 'مبني على TON',
     intro: 'الموقع الرسمي لمنظومة MAI. عدّن MAI وأكمل المهام اليومية وادعُ أصدقاءك في تطبيق تيليغرام المصغر.',
@@ -38,6 +50,10 @@ export const copy = {
     footer: 'الموقع الرسمي لمنظومة MAI',
   },
   ru: {
+    channelsTitle: 'Официальные каналы MAI', channelsNote: 'Новости MAI, видео и обновления доступны в этих каналах.',
+    channelLabels: { telegram: 'Новости MAI', youtube: 'MAI на YouTube', x: 'MAI в X' },
+    officialTitle: 'Единственный официальный сайт MAI', officialBefore: 'Домен', officialAfter: '— единственный официальный сайт экосистемы MAI.',
+    officialUpdates: 'Доверяйте только проверенным объявлениям и ссылкам, опубликованным здесь. Подтверждённые релизы, уведомления и ресурсы будут добавляться на сайт.',
     skip: 'Перейти к содержимому', navigation: 'Основная навигация', language: 'Язык',
     mining: 'Мини-приложение', token: 'Токен MAI', community: 'Сообщество', network: 'НА БАЗЕ TON',
     intro: 'Официальный сайт MAI Ecosystem. Добывайте MAI, выполняйте ежедневные задания и приглашайте друзей в мини-приложении Telegram.',

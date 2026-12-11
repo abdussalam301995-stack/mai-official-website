@@ -7,7 +7,12 @@ const app = 'https://t.me/mai_miningv1_bot';
 const contract = 'EQD84IHkHMtMJiSmPdLV5RSAoyQfpZpEdCgBTeBr_4t3oATU';
 const explorer = 'https://tonviewer.com/' + contract;
 const market = 'https://app.ston.fi/swap?ft=TON&tt=' + encodeURIComponent(contract);
-const news = 'https://t.me/MAI_News_Official';
+const channels = [
+  { id: 'telegram', href: 'https://t.me/MAI_News_Official' },
+  { id: 'youtube', href: 'https://www.youtube.com/@MAINetwork-offical' },
+  { id: 'x', href: 'https://x.com/MAINetwork' },
+];
+const officialSite = 'mai-official-website.vercel.app';
 const whitepaper = '/MAI_Network_Official_Whitepaper_English.pdf';
 const logo = '/mai-ecosystem-logo.webp';
 const shares = [70, 10, 10, 10];
@@ -36,6 +41,48 @@ const paths = {
 
 function Icon({ name }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+}
+
+function ChannelIcon({ id }) {
+  return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+    {id === 'telegram' && <path d="M21.8 4.3 18.5 20c-.25 1.1-.9 1.4-1.8.9l-5.1-3.8-2.5 2.4c-.27.27-.5.5-1 .5l.37-5.24 9.54-8.62c.42-.37-.09-.58-.65-.22L5.57 13.36.49 11.77c-1.1-.34-1.12-1.1.23-1.63L20.6 2.49c.92-.33 1.72.22 1.2 1.81Z" transform="translate(1 0) scale(.96)" />}
+    {id === 'youtube' && <path d="M23 7a3 3 0 0 0-2.1-2.1C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7a30 30 0 0 0 0 10 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a30 30 0 0 0 0-10ZM10 15.7V8.3l6.4 3.7L10 15.7Z" />}
+    {id === 'x' && <path d="M17.5 2.5h3.2l-7 8L22 21.5h-6.5l-5.05-6.6-5.78 6.6H1.45l7.5-8.58L1.3 2.5h6.66l4.57 6.04L17.5 2.5Zm-1.14 17.1h1.78L6.99 4.32H5.08L16.36 19.6Z" />}
+  </svg>;
+}
+
+function ContractAddress({ t, compact = false }) {
+  const [copyStatus, setCopyStatus] = useState('');
+  const address = useRef(null);
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(contract);
+      setCopyStatus('copied');
+    } catch {
+      const selection = window.getSelection();
+      if (selection && address.current) {
+        const range = document.createRange();
+        range.selectNodeContents(address.current);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      setCopyStatus('manual');
+    }
+  }
+
+  const label = compact ? 'home-contract-label' : 'contract-address-label';
+  return (
+    <div className={compact ? 'contract-readout home-contract' : 'contract-readout'}>
+      {compact ? <p className="home-contract-label" id={label}>{t.contract} <span>TON MAINNET</span></p> : <h3 id={label}>{t.contract}</h3>}
+      <code dir="ltr" ref={address} aria-labelledby={label}>{contract}</code>
+      <div className="contract-actions">
+        <button type="button" className="button button-outline" onClick={copyAddress}><Icon name="copy" />{t.copy}</button>
+        {!compact && <External href={explorer}>{t.explorer}</External>}
+      </div>
+      <p className="copy-status" role="status">{copyStatus === 'copied' ? t.copied : copyStatus === 'manual' ? t.manual : ''}</p>
+    </div>
+  );
 }
 
 function savedLanguage() {
@@ -76,10 +123,8 @@ function Cards({ items, steps = false }) {
 
 export default function App() {
   const [language, setLanguage] = useState(savedLanguage);
-  const [copyStatus, setCopyStatus] = useState('');
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
   const [manualTheme, setManualTheme] = useState(false);
-  const address = useRef(null);
   const header = useRef(null);
   const t = copy[language], d = details[language], j = journey[language];
   const nav = [['home',d.home],['about',d.about],['mining',d.miningNav],['tokenomics','Tokenomics'],['roadmap',d.road],['whitepaper',d.paper]];
@@ -125,22 +170,6 @@ export default function App() {
     try { localStorage.setItem('mai-website-theme', nextTheme); } catch { /* Selection still works. */ }
   }
 
-  async function copyAddress() {
-    try {
-      await navigator.clipboard.writeText(contract);
-      setCopyStatus('copied');
-    } catch {
-      const selection = window.getSelection();
-      if (selection && address.current) {
-        const range = document.createRange();
-        range.selectNodeContents(address.current);
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
-      setCopyStatus('manual');
-    }
-  }
-
   return (
     <>
       <a href="#home" className="skip-link">{t.skip}</a>
@@ -184,6 +213,7 @@ export default function App() {
             <div className="orbit-marker" />
             <img src={logo} alt="" width="224" height="224" fetchPriority="high" />
           </div>
+          <ContractAddress t={t} compact />
           <div className="hero-meta"><span><Icon name="telegram" />{d.platform}</span><span><Icon name="shield" />{d.chain}</span></div>
         </section>
 
@@ -214,13 +244,7 @@ export default function App() {
             </div>
             <div className="contract-box" id="buy">
               <span className="network-tag">TON MAINNET</span>
-              <h3 id="contract-address-label">{t.contract}</h3>
-              <code dir="ltr" ref={address} aria-labelledby="contract-address-label">{contract}</code>
-              <div className="contract-actions">
-                <button type="button" className="button button-outline" onClick={copyAddress}><Icon name="copy" />{t.copy}</button>
-                <External href={explorer}>{t.explorer}</External>
-              </div>
-              <p className="copy-status" role="status">{copyStatus === 'copied' ? t.copied : copyStatus === 'manual' ? t.manual : ''}</p>
+              <ContractAddress t={t} />
               <div className="buy-area">
                 <External href={market} className="button button-gold">{d.buy} · STON.fi</External>
                 <p>{d.marketNote}</p>
@@ -269,10 +293,29 @@ export default function App() {
           <External href={app} className="button button-gold">{t.open}</External>
         </section>
 
-        <section id="community" className="community" aria-labelledby="community-title">
-          <div><h2 id="community-title">{t.communityTitle}</h2><p>{t.communityNote}</p></div>
-          <External href={news} className="button button-outline">{t.news}</External>
+        <section id="community" className="community-panel" aria-labelledby="community-title">
+          <SectionHeading id="community-title" title={t.channelsTitle} description={t.channelsNote} />
+          <ul className="channels">
+            {channels.map(({ id, href }) => (
+              <li key={id}>
+                <a className="channel-link" data-channel={id} href={href} target="_blank" rel="noopener noreferrer">
+                  <span className="channel-icon"><ChannelIcon id={id} /></span>
+                  <span>{t.channelLabels[id]}</span>
+                  <Icon name="arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
+
+        <aside className="official-notice" aria-labelledby="official-notice-title">
+          <span className="official-notice-icon"><Icon name="shield" /></span>
+          <div>
+            <h2 id="official-notice-title">{t.officialTitle}</h2>
+            <p>{t.officialBefore} <strong dir="ltr">{officialSite}</strong> {t.officialAfter}</p>
+            <p>{t.officialUpdates}</p>
+          </div>
+        </aside>
       </main>
 
       <footer className="shell site-footer">
