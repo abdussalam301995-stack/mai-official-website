@@ -12,7 +12,15 @@ const whitepaper = '/MAI_Network_Official_Whitepaper_English.pdf';
 const logo = '/mai-ecosystem-logo.webp';
 const shares = [70, 10, 10, 10];
 const phaseIcons = ['telegram', 'mining', 'shield', 'layers', 'team'];
+const themeLabels = {
+  en: { light: 'Light mode', dark: 'Dark mode' },
+  mm: { light: 'အလင်းရောင်ပုံစံ', dark: 'အမှောင်ပုံစံ' },
+  ar: { light: 'الوضع الفاتح', dark: 'الوضع الداكن' },
+  ru: { light: 'Светлая тема', dark: 'Тёмная тема' },
+};
 const paths = {
+  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2m-7 1a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+  moon:'M20.8 15.1A9 9 0 0 1 8.9 3.2a9 9 0 1 0 11.9 11.9z',
   arrow:'M7 17 17 7M7 7h10v10',
   telegram:'m3 11 18-7-4 16-5-5-4 3 1-5 8-6-10 5z',
   wallet:'M3 7h17v13H3zM3 7l14-3v3m3 5h-6v4h6m-4-2h1',
@@ -69,7 +77,10 @@ function Cards({ items, steps = false }) {
 export default function App() {
   const [language, setLanguage] = useState(savedLanguage);
   const [copyStatus, setCopyStatus] = useState('');
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
+  const [manualTheme, setManualTheme] = useState(false);
   const address = useRef(null);
+  const header = useRef(null);
   const t = copy[language], d = details[language], j = journey[language];
   const nav = [['home',d.home],['about',d.about],['mining',d.miningNav],['tokenomics','Tokenomics'],['roadmap',d.road],['whitepaper',d.paper]];
 
@@ -78,6 +89,41 @@ export default function App() {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     try { localStorage.setItem('mai-language', language); } catch { /* Language still switches. */ }
   }, [language]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#080e1b' : '#eef3fa';
+  }, [theme]);
+
+  useEffect(() => {
+    let saved;
+    try { saved = localStorage.getItem('mai-website-theme'); } catch { /* Still follow the system. */ }
+    if (manualTheme || saved === 'light' || saved === 'dark') return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const followSystem = () => setTheme(media.matches ? 'dark' : 'light');
+    followSystem();
+    media.addEventListener('change', followSystem);
+    return () => media.removeEventListener('change', followSystem);
+  }, [manualTheme]);
+
+  useEffect(() => {
+    if (!header.current || typeof ResizeObserver !== 'function') return;
+    const update = () => {
+      if (header.current) document.documentElement.style.setProperty('--header-offset', `${Math.ceil(header.current.getBoundingClientRect().height) + 14}px`);
+    };
+    const observer = new ResizeObserver(update);
+    update();
+    observer.observe(header.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+
+  function toggleTheme() {
+    setManualTheme(true);
+    setTheme(nextTheme);
+    try { localStorage.setItem('mai-website-theme', nextTheme); } catch { /* Selection still works. */ }
+  }
 
   async function copyAddress() {
     try {
@@ -98,7 +144,7 @@ export default function App() {
   return (
     <>
       <a href="#home" className="skip-link">{t.skip}</a>
-      <header className="site-header">
+      <header className="site-header" ref={header}>
         <div className="shell header-inner">
           <a className="brand" href="#home" aria-label="MAI Ecosystem">
             <img src={logo} alt="" width="40" height="40" />
@@ -108,6 +154,9 @@ export default function App() {
             {nav.map(([id,label]) => <a key={id} href={'#'+id}>{label}</a>)}
           </nav>
           <div className="header-actions">
+            <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={themeLabels[language][nextTheme]} title={themeLabels[language][nextTheme]}>
+              <Icon name={nextTheme === 'light' ? 'sun' : 'moon'} />
+            </button>
             <label className="locale">
               <span className="sr-only">{t.language}</span>
               <select value={language} onChange={event => setLanguage(event.target.value)}>
