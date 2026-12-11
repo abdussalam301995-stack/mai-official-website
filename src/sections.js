@@ -1,0 +1,60 @@
+export const details = {
+ en: {
+  home:'Home',miningNav:'Mining',about:'About',road:'Roadmap',paper:'Whitepaper',buy:'Buy MAI',platform:'Telegram Mini App',chain:'TON Mainnet',
+  aboutTitle:'The MAI Ecosystem',aboutBody:'MAI brings mining, daily activities and community participation into one Telegram Mini App. Your TON wallet holding is used for mining level verification, while your in-app balance tracks rewards earned inside MAI.',
+  pillars:[['telegram','Start in Telegram','Open the official bot to access your account and the Mini App.'],['wallet','Verify wallet ownership','Use TON Connect to link a wallet you control. The app checks holdings for your mining level.'],['shield','Keep balances distinct','In-app credits and MAI held in your TON wallet are shown separately.']],
+  miningTitle:'How mining works',miningBody:'Follow the verified wallet flow and use your mining timer to track the current cycle.',
+  steps:[['wallet','Connect your TON wallet','Approve wallet ownership in your wallet app.'],['layers','Check your mining level','Your eligible TON Mainnet holding determines your level.'],['mining','Start a mining cycle','Start mining and track the rolling 24-hour cycle in the Mini App.'],['check','Claim to your in-app balance','Claim from the Mining tab and see your recorded credits in Activity.']],
+  moreTitle:'Beyond mining',more:[['check','Daily Tasks','Complete available tasks and check their cooldown or claim status.'],['team','Friends','Invite friends and check qualification and commission progress.'],['layers','Staking & Forge','Review in-app staking terms and upgrades that boost mining.']],
+  tokenTitle:'MAI tokenomics',tokenBody:'The current MAI jetton runs on TON. The allocations below come from the original published whitepaper. They describe the published model and do not report live treasury balances or releases.',
+  allocation:'Published allocation',planned:'Planned total in the original whitepaper',allocations:['Mining rewards','DEX & liquidity','Community','Founder'],paperSource:'See original whitepaper',
+  roadTitle:'MAI roadmap',roadBody:'A concise view of the original roadmap, with current Mini App features identified separately.',
+  phases:[['Foundation','TON token, Telegram entry and project documentation.'],['Platform development','Wallet verification, mining cycles, daily tasks and referral tools.'],['Security & scalability','Account review, operational controls and service reliability.'],['Token economy','Mining rewards, in-app staking and access to external DEX markets.'],['Ecosystem expansion','Additional uses and community initiatives as they are announced.']],
+  paperTitle:'Read the MAI whitepaper',paperBody:'The original English edition covers the project vision, mining model, token distribution and roadmap. Use the live contract above for current token verification.',
+  paperEdition:'Original English edition',paperRead:'Open whitepaper PDF',
+  marketNote:'Opens the MAI pair on STON.fi. Review the token address and quote before confirming a swap.'
+ },
+ mm: {
+  home:'ပင်မ',miningNav:'Mining',about:'အကြောင်း',road:'လမ်းပြမြေပုံ',paper:'Whitepaper',buy:'MAI ဝယ်ရန်',platform:'Telegram Mini App',chain:'TON Mainnet',
+  aboutTitle:'MAI Ecosystem အကြောင်း',aboutBody:'MAI မှာ Mining၊ နေ့စဉ်တာဝန်နဲ့ အသိုင်းအဝိုင်း လုပ်ဆောင်ချက်တွေကို Telegram Mini App တစ်ခုတည်းမှာ သုံးနိုင်ပါတယ်။ TON wallet ထဲက holding ကို Mining Level အတည်ပြုဖို့ သုံးပြီး app ထဲမှာ ရထားတဲ့ဆုတွေကို in-app balance မှာ သီးသန့်ပြပါတယ်။',
+  pillars:[['telegram','Telegram မှ စတင်ပါ','တရားဝင် bot ကနေ အကောင့်နဲ့ Mini App ကို ဖွင့်ပါ။'],['wallet','Wallet ပိုင်ဆိုင်မှု အတည်ပြုပါ','ကိုယ်ပိုင် wallet ကို TON Connect နဲ့ ချိတ်ပါ။ App က Mining Level အတွက် holding ကို စစ်ပေးပါတယ်။'],['shield','Balance နှစ်မျိုးကို ခွဲကြည့်ပါ','App ထဲက reward balance နဲ့ TON wallet ထဲက MAI ကို သီးခြားပြပါတယ်။']],
+  miningTitle:'Mining အလုပ်လုပ်ပုံ',miningBody:'Wallet အတည်ပြုပြီး Mining timer ကနေ လက်ရှိ cycle ကို ကြည့်ပါ။',
+  steps:[['wallet','TON wallet ချိတ်ပါ','Wallet app ထဲမှာ ပိုင်ဆိုင်မှု အတည်ပြုပါ။'],['layers','Mining Level စစ်ပါ','TON Mainnet မှာ အကျုံးဝင်တဲ့ holding အပေါ် Level သတ်မှတ်ပါတယ်။'],['mining','Mining စတင်ပါ','Start Mining နှိပ်ပြီး ၂၄ နာရီ cycle အချိန်ကို Mini App ထဲမှာ ကြည့်ပါ။'],['check','In-app balance ထဲ Claim ပါ','Mining tab ကနေ Claim လုပ်ပြီး Activity ထဲမှာ မှတ်တမ်းကြည့်ပါ။']],
+  moreTitle:'Mining အပြင် သုံးနိုင်တာများ',more:[['check','နေ့စဉ်တာဝန်','ရနိုင်တဲ့ task တွေ လုပ်ပြီး cooldown နဲ့ claim အခြေအနေကို ကြည့်ပါ။'],['team','သူငယ်ချင်းများ','ဖိတ်ခေါ်ပြီး သတ်မှတ်ချက်နဲ့ commission တိုးတက်မှုကို ကြည့်ပါ။'],['layers','Staking နှင့် Forge','In-app staking စည်းကမ်းနဲ့ Mining အတွက် upgrade တွေကို ကြည့်ပါ။']],
+  tokenTitle:'MAI Tokenomics',tokenBody:'လက်ရှိ MAI jetton က TON ပေါ်မှာ ရှိပါတယ်။ အောက်က ခွဲဝေမှုတွေက မူရင်း Whitepaper မှာ ဖော်ပြထားတဲ့ ပုံစံဖြစ်ပါတယ်။ လက်ရှိ treasury balance နဲ့ ထုတ်ပေးပြီးသားပမာဏကို ဒီဇယားက မဖော်ပြပါဘူး။',
+  allocation:'ထုတ်ပြန်ထားတဲ့ ခွဲဝေမှု',planned:'မူရင်း Whitepaper မှာ စီစဉ်ထားတဲ့ စုစုပေါင်း',allocations:['Mining ဆုများ','DEX နှင့် Liquidity','အသိုင်းအဝိုင်း','တည်ထောင်သူ'],paperSource:'မူရင်း Whitepaper ကြည့်ရန်',
+  roadTitle:'MAI လမ်းပြမြေပုံ',roadBody:'မူရင်း Roadmap ကို အတိုချုပ်ထားပြီး လက်ရှိ Mini App လုပ်ဆောင်ချက်တွေကိုပါ ထည့်ပြထားပါတယ်။',
+  phases:[['အခြေခံတည်ဆောက်မှု','TON token၊ Telegram ဝင်ပေါက်နဲ့ စီမံကိန်းစာတမ်းများ။'],['Platform တည်ဆောက်မှု','Wallet verify၊ Mining cycle၊ နေ့စဉ်တာဝန်နဲ့ Referral။'],['လုံခြုံရေးနှင့် ချဲ့ထွင်နိုင်မှု','အကောင့်စစ်ဆေးမှု၊ လုပ်ငန်းထိန်းချုပ်မှုနဲ့ ဝန်ဆောင်မှု တည်ငြိမ်ရေး။'],['Token အသုံးချမှု','Mining ဆုများ၊ in-app staking နဲ့ ပြင်ပ DEX စျေးကွက် ဝင်ရောက်နိုင်မှု။'],['Ecosystem ချဲ့ထွင်မှု','ကြေညာချက်အလိုက် အသုံးချမှုအသစ်နဲ့ အသိုင်းအဝိုင်း အစီအစဉ်များ။']],
+  paperTitle:'MAI Whitepaper ဖတ်ရန်',paperBody:'မူရင်း အင်္ဂလိပ်စာတမ်းမှာ စီမံကိန်းရည်ရွယ်ချက်၊ Mining ပုံစံ၊ Token ခွဲဝေမှုနဲ့ Roadmap ပါပါတယ်။ လက်ရှိ token စစ်ဖို့ အပေါ်က contract ကို သုံးပါ။',
+  paperEdition:'မူရင်း အင်္ဂလိပ်စာတမ်း',paperRead:'Whitepaper PDF ဖွင့်ရန်',
+  marketNote:'STON.fi မှာ MAI pair ဖွင့်ပေးပါတယ်။ Swap အတည်မပြုမီ Token လိပ်စာနဲ့ quote ကို စစ်ပါ။'
+ },
+ ar: {
+  home:'الرئيسية',miningNav:'التعدين',about:'حول',road:'خارطة الطريق',paper:'الوثيقة',buy:'شراء MAI',platform:'تطبيق تيليغرام المصغر',chain:'شبكة TON الرئيسية',
+  aboutTitle:'منظومة MAI',aboutBody:'تجمع MAI التعدين والمهام اليومية والمشاركة المجتمعية في تطبيق تيليغرام المصغر. يحدد رصيد محفظة TON مستوى التعدين، ويعرض رصيد التطبيق المكافآت المكتسبة داخله.',
+  pillars:[['telegram','ابدأ في تيليغرام','افتح البوت الرسمي للوصول إلى التطبيق.'],['wallet','أثبت ملكية المحفظة','اربط محفظتك باستخدام TON Connect للتحقق من الرصيد.'],['shield','أرصدة منفصلة','رصيد المحفظة ومكافآت التطبيق معروضان بشكل منفصل.']],
+  miningTitle:'كيف يعمل التعدين',miningBody:'اربط محفظتك وتابع الدورة الحالية من مؤقت التعدين.',
+  steps:[['wallet','اربط المحفظة','أكد الملكية في تطبيق المحفظة.'],['layers','تحقق من المستوى','يحدد الرصيد المؤهل على TON مستوى التعدين.'],['mining','ابدأ التعدين','تابع دورة التعدين المتجددة لمدة 24 ساعة.'],['check','طالب بالمكافآت','راجع الرصيد داخل التطبيق وسجل النشاط.']],
+  moreTitle:'أكثر من التعدين',more:[['check','المهام اليومية','راجع المهام المتاحة والمكافآت.'],['team','الأصدقاء','ادعُ الأصدقاء وتابع الإحالات.'],['layers','التخزين وForge','راجع شروط التخزين وترقيات التعدين.']],
+  tokenTitle:'اقتصاد رمز MAI',tokenBody:'رمز MAI الحالي على TON. التوزيع التالي من الوثيقة الأصلية ولا يمثل أرصدة الخزينة الحالية أو الإصدارات.',
+  allocation:'التوزيع المنشور',planned:'الإجمالي المخطط في الوثيقة الأصلية',allocations:['مكافآت التعدين','السيولة والتداول','المجتمع','المؤسس'],paperSource:'الوثيقة الأصلية',
+  roadTitle:'خارطة طريق MAI',roadBody:'ملخص للمراحل المنشورة مع الإشارة إلى ميزات التطبيق الحالية.',
+  phases:[['الأساس','رمز TON ومدخل تيليغرام ووثائق المشروع.'],['تطوير المنصة','المحفظة والتعدين والمهام والإحالات.'],['الأمان والتوسع','مراجعة الحسابات واستقرار الخدمة.'],['اقتصاد الرمز','المكافآت والتخزين وأسواق التداول الخارجية.'],['توسيع المنظومة','استخدامات جديدة ومبادرات مجتمعية عند إعلانها.']],
+  paperTitle:'اقرأ وثيقة MAI',paperBody:'تشرح النسخة الإنجليزية الأصلية الرؤية ونموذج التعدين وتوزيع الرمز. استخدم العقد أعلاه للتحقق من الرمز الحالي.',
+  paperEdition:'النسخة الإنجليزية الأصلية',paperRead:'افتح ملف PDF',marketNote:'يفتح زوج MAI على STON.fi. تحقق من عنوان الرمز وعرض السعر قبل التأكيد.'
+ },
+ ru: {
+  home:'Главная',miningNav:'Майнинг',about:'О проекте',road:'План',paper:'Документ',buy:'Купить MAI',platform:'Мини-приложение Telegram',chain:'Основная сеть TON',
+  aboutTitle:'Экосистема MAI',aboutBody:'Майнинг, ежедневные задания и сообщество доступны в мини-приложении Telegram. Баланс кошелька TON учитывается для уровня майнинга, а награды отображаются отдельно в приложении.',
+  pillars:[['telegram','Начните в Telegram','Откройте официальный бот и запустите приложение.'],['wallet','Подтвердите кошелёк','Подключите свой кошелёк через TON Connect.'],['shield','Раздельные балансы','Кредиты приложения и баланс кошелька отображаются отдельно.']],
+  miningTitle:'Как работает майнинг',miningBody:'Подключите кошелёк и следите за циклом в приложении.',
+  steps:[['wallet','Подключите кошелёк','Подтвердите владение в приложении кошелька.'],['layers','Проверьте уровень','Уровень зависит от подтверждённого баланса TON Mainnet.'],['mining','Запустите майнинг','Следите за текущим 24-часовым циклом.'],['check','Получите награду','Проверьте внутренний баланс и историю активности.']],
+  moreTitle:'Кроме майнинга',more:[['check','Ежедневные задания','Проверяйте задания и получайте доступные награды.'],['team','Друзья','Приглашайте друзей и следите за рефералами.'],['layers','Стейкинг и Forge','Изучите условия стейкинга и улучшения майнинга.']],
+  tokenTitle:'Токеномика MAI',tokenBody:'Текущий токен MAI работает в TON. Распределение приведено по исходному документу и не отражает текущие остатки казначейства и выплаты.',
+  allocation:'Опубликованное распределение',planned:'Плановый объём в исходном документе',allocations:['Награды за майнинг','DEX и ликвидность','Сообщество','Основатель'],paperSource:'Исходный документ',
+  roadTitle:'Дорожная карта MAI',roadBody:'Краткий план из исходного документа с указанием функций мини-приложения.',
+  phases:[['Основа','Токен TON, вход через Telegram и документы.'],['Развитие платформы','Кошелёк, майнинг, задания и рефералы.'],['Безопасность и масштабирование','Проверка аккаунтов и надёжность сервиса.'],['Экономика токена','Награды, стейкинг и внешние DEX.'],['Расширение экосистемы','Новые варианты применения и инициативы после объявления.']],
+  paperTitle:'Документ MAI',paperBody:'В исходной английской версии описаны цели, майнинг, распределение и план. Для проверки текущего токена используйте контракт выше.',
+  paperEdition:'Исходная английская версия',paperRead:'Открыть PDF',marketNote:'Открывает пару MAI на STON.fi. Проверьте адрес токена и котировку перед обменом.'
+ }
+};

@@ -1,11 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { copy, languages } from './site-copy.js';
+import { details } from './sections.js';
 
 const app = 'https://t.me/mai_miningv1_bot';
 const contract = 'EQD84IHkHMtMJiSmPdLV5RSAoyQfpZpEdCgBTeBr_4t3oATU';
 const explorer = 'https://tonviewer.com/' + contract;
+const market = 'https://app.ston.fi/swap?ft=TON&tt=' + encodeURIComponent(contract);
 const news = 'https://t.me/MAI_News_Official';
+const whitepaper = '/MAI_Network_Official_Whitepaper_English.pdf';
 const logo = '/mai-ecosystem-logo.webp';
+const shares = [70, 10, 10, 10];
+const paths = {
+  arrow:'M7 17 17 7M7 7h10v10',
+  telegram:'m3 11 18-7-4 16-5-5-4 3 1-5 8-6-10 5z',
+  wallet:'M3 7h17v13H3zM3 7l14-3v3m3 5h-6v4h6m-4-2h1',
+  shield:'M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6zM8 12l3 3 5-6',
+  layers:'m12 4 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5',
+  mining:'M4 20 16 8m-5-5c5-1 10 3 10 8l-3-2-3-2-4-4z',
+  check:'M5 12l4 4L19 6',
+  team:'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-6 7v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-13a3 3 0 0 1 0 6m1 1a4 4 0 0 1 4 4v2',
+  copy:'M8 8h12v12H8zM5 16H4V4h12v1',
+  paper:'M5 3h9l5 5v13H5zM14 3v6h5m-11 4h8m-8 4h8',
+  swap:'M4 8h16m-4-4 4 4-4 4m4 4H4m4-4-4 4 4 4',
+};
+
+function Icon({ name }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+}
 
 function savedLanguage() {
   try {
@@ -16,17 +37,39 @@ function savedLanguage() {
   }
 }
 
-function External({ href, children, className = 'text-link' }) {
+function External({ href, children, className = 'text-link', icon = 'arrow' }) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">
-    {children} <span aria-hidden="true">↗</span>
+    {children} <Icon name={icon} />
   </a>;
+}
+
+function SectionHeading({ id, title, description }) {
+  return <div className="section-heading">
+    <h2 id={id}>{title}</h2>
+    {description && <p>{description}</p>}
+  </div>;
+}
+
+function Cards({ items, steps = false }) {
+  return <div className={steps ? 'card-grid steps' : 'card-grid'}>
+    {items.map(([symbol, title, body], index) => (
+      <article className="feature" key={symbol} data-tone={index}>
+        <div className="card-top">
+          <span className="feature-icon"><Icon name={symbol} /></span>
+          {steps && <span className="step-number">{String(index + 1).padStart(2, '0')}</span>}
+        </div>
+        <h3>{title}</h3><p>{body}</p>
+      </article>
+    ))}
+  </div>;
 }
 
 export default function App() {
   const [language, setLanguage] = useState(savedLanguage);
   const [copyStatus, setCopyStatus] = useState('');
   const address = useRef(null);
-  const t = copy[language];
+  const t = copy[language], d = details[language];
+  const nav = [['home',d.home],['about',d.about],['mining',d.miningNav],['tokenomics','Tokenomics'],['roadmap',d.road],['whitepaper',d.paper]];
 
   useEffect(() => {
     document.documentElement.lang = language === 'mm' ? 'my' : language;
@@ -56,20 +99,21 @@ export default function App() {
       <header className="site-header">
         <div className="shell header-inner">
           <a className="brand" href="#home" aria-label="MAI Ecosystem">
-            <img src={logo} alt="" width="38" height="38" />
+            <img src={logo} alt="" width="40" height="40" />
             <span>MAI <small>ECOSYSTEM</small></span>
           </a>
           <nav aria-label={t.navigation}>
-            <a href="#mining">{t.mining}</a>
-            <a href="#tokenomics">{t.token}</a>
-            <a href="#community">{t.community}</a>
+            {nav.map(([id,label]) => <a key={id} href={'#'+id}>{label}</a>)}
           </nav>
-          <label className="locale">
-            <span className="sr-only">{t.language}</span>
-            <select value={language} onChange={event => setLanguage(event.target.value)}>
-              {languages.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
-            </select>
-          </label>
+          <div className="header-actions">
+            <label className="locale">
+              <span className="sr-only">{t.language}</span>
+              <select value={language} onChange={event => setLanguage(event.target.value)}>
+                {languages.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+              </select>
+            </label>
+            <a href="#buy" className="button button-nav">{d.buy}</a>
+          </div>
         </div>
       </header>
 
@@ -81,49 +125,71 @@ export default function App() {
             <p className="hero-summary">{t.intro}</p>
             <div className="hero-actions">
               <External href={app} className="button button-gold">{t.open}</External>
-              <a href="#tokenomics" className="button button-outline">{t.contract}</a>
+              <a href="#buy" className="button button-outline"><Icon name="swap" />{d.buy}</a>
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
-            <div className="orbit orbit-outer" />
-            <div className="orbit orbit-inner" />
+            <div className="orbit orbit-outer" /><div className="orbit orbit-inner" /><div className="orbit-trace" />
             <div className="orbit-marker" />
             <img src={logo} alt="" width="224" height="224" fetchPriority="high" />
           </div>
+          <div className="hero-meta"><span><Icon name="telegram" />{d.platform}</span><span><Icon name="shield" />{d.chain}</span></div>
         </section>
 
-        <section id="mining" className="feature-section" aria-labelledby="mining-title">
-          <div id="about" className="section-heading">
-            <h2 id="mining-title">{t.explore}</h2>
-            <p>{t.exploreNote}</p>
-          </div>
-          <div className="feature-grid">
-            {t.features.map(([symbol, title, body], index) => (
-              <article className="feature" key={symbol} data-tone={index}>
-                <span className="feature-icon" aria-hidden="true">{symbol}</span>
-                <h3>{title}</h3><p>{body}</p>
-              </article>
-            ))}
-          </div>
+        <section id="about" className="page-section" aria-labelledby="about-title">
+          <SectionHeading id="about-title" title={d.aboutTitle} description={d.aboutBody} />
+          <Cards items={d.pillars} />
         </section>
 
-        <section id="tokenomics" className="token-panel" aria-labelledby="token-title">
-          <div className="token-intro">
-            <span className="network-tag">TON MAINNET</span>
-            <h2 id="token-title">{t.tokenTitle}</h2>
-            <p>{t.tokenNote}</p>
-          </div>
-          <div className="contract-box">
-            <span className="contract-label" id="contract-address-label">{t.contract}</span>
-            <code dir="ltr" ref={address} aria-labelledby="contract-address-label">{contract}</code>
-            <div className="contract-actions">
-              <button type="button" className="button button-dark" onClick={copyAddress}>{t.copy}</button>
-              <External href={explorer}>{t.explorer}</External>
+        <section id="mining" className="page-section" aria-labelledby="mining-title">
+          <SectionHeading id="mining-title" title={d.miningTitle} description={d.miningBody} />
+          <Cards items={d.steps} steps />
+          <div className="section-actions"><External href={app} className="button button-gold">{t.open}</External></div>
+          <h3 className="subheading">{d.moreTitle}</h3>
+          <Cards items={d.more} />
+        </section>
+
+        <section id="tokenomics" className="page-section" aria-labelledby="token-title">
+          <SectionHeading id="token-title" title={d.tokenTitle} description={d.tokenBody} />
+          <div className="token-grid">
+            <div className="allocation-panel">
+              <h3>{d.allocation}</h3>
+              <p className="supply-note"><strong dir="ltr">10,000,000,000 MAI</strong> <span>{d.planned}</span></p>
+              <div className="allocation-bar" aria-hidden="true">{shares.map((share,index)=><span key={index} style={{ flexGrow:share }} />)}</div>
+              <ul>{d.allocations.map((label,index)=><li key={label}><span className={'allocation-dot allocation-'+index}/><span>{label}</span><strong dir="ltr">{shares[index]}% <small>· {shares[index]/10}B MAI</small></strong></li>)}</ul>
+              <a className="text-link" href="#whitepaper">{d.paperSource}</a>
             </div>
-            <p className="copy-status" role="status">
-              {copyStatus === 'copied' ? t.copied : copyStatus === 'manual' ? t.manual : ''}
-            </p>
+            <div className="contract-box" id="buy">
+              <span className="network-tag">TON MAINNET</span>
+              <h3 id="contract-address-label">{t.contract}</h3>
+              <code dir="ltr" ref={address} aria-labelledby="contract-address-label">{contract}</code>
+              <div className="contract-actions">
+                <button type="button" className="button button-outline" onClick={copyAddress}><Icon name="copy" />{t.copy}</button>
+                <External href={explorer}>{t.explorer}</External>
+              </div>
+              <p className="copy-status" role="status">{copyStatus === 'copied' ? t.copied : copyStatus === 'manual' ? t.manual : ''}</p>
+              <div className="buy-area">
+                <External href={market} className="button button-gold">{d.buy} · STON.fi</External>
+                <p>{d.marketNote}</p>
+              </div>
+            </div>
           </div>
+        </section>
+
+        <section id="roadmap" className="page-section" aria-labelledby="roadmap-title">
+          <SectionHeading id="roadmap-title" title={d.roadTitle} description={d.roadBody} />
+          <ol className="roadmap">
+            {d.phases.map(([title, body],index)=><li key={title}>
+              <span className="phase-number">{String(index+1).padStart(2,'0')}</span>
+              <div><h3>{title}</h3><p>{body}</p></div>
+            </li>)}
+          </ol>
+        </section>
+
+        <section id="whitepaper" className="resource-panel" aria-labelledby="paper-title">
+          <span className="resource-icon"><Icon name="paper" /></span>
+          <div><span className="network-tag">{d.paperEdition}</span><h2 id="paper-title">{d.paperTitle}</h2><p>{d.paperBody}</p></div>
+          <External href={whitepaper} className="button button-outline">{d.paperRead}</External>
         </section>
 
         <section id="community" className="community" aria-labelledby="community-title">
